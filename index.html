@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Note: frame-ancestors is ignored in <meta> CSP per spec; configure it via HTTP headers if supported by your host -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' https://placehold.co; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="theme-color" content="#ff4500" />
@@ -1261,15 +1261,135 @@
       background: var(--accent-orange);
     }
 
-    /* =========================================================
-       11. RESPONSIVE & PRINT STYLES
-       ========================================================= */
-    @media (max-width: 1024px) {
-      .navbar {
-        border-radius: 22px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
+    /* Live Event Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.75), 0 0 26px rgba(255, 69, 0, 0.18);
+    }
+
+    .gallery-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: none;
+      padding: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 95, 25, 0.28), rgba(12, 10, 10, 0.96));
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-thumb-btn img {
+      transform: scale(1.04);
+    }
+
+    .gallery-zoom-tag {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(8, 8, 10, 0.85);
+      border: 1px solid rgba(255, 115, 50, 0.45);
+      color: #fed7aa;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .gallery-body {
+      padding: 18px 20px 20px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 110, 45, 0.32);
+      background: #08080a;
+      margin: 12px 0;
+      display: block;
+    }
+
+    .gallery-card.is-hidden {
+      display: none;
+    }
+
+    .cert-preview-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 69, 0, 0.14);
+      border: 1px solid rgba(255, 115, 50, 0.38);
+      color: #fed7aa;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cert-preview-btn:hover {
+      background: rgba(255, 69, 0, 0.28);
+      border-color: var(--accent-warm);
+      transform: translateY(-1px);
+    }
+
+    .copy-email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 115, 50, 0.42);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    @media (max-width: 1080px) {
       .nav-tabs {
         flex-wrap: wrap;
       }
@@ -1277,7 +1397,7 @@
 
     @media (max-width: 960px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-12 { grid-template-columns: 1fr; }
       .col-span-8, .col-span-7, .col-span-5, .col-span-4 { grid-column: auto; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -1289,7 +1409,7 @@
     }
 
     @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-4, .gallery-grid, .footer-grid { grid-template-columns: 1fr; }
       .horizon-screen { padding: 26px 20px; }
       .resume-card { padding: 22px; }
       .portfolio-wordmark { margin: 0 auto -0.2em auto; transform: translateY(0); }
@@ -1328,6 +1448,7 @@
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-experience">Experience &amp; Volunteer</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-projects">Projects</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-credentials">Credentials &amp; Events</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-gallery">Gallery</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-research">Research &amp; Resume</button>
       </div>
 
@@ -1375,7 +1496,7 @@
                       I am Shaik Alinishar — an undergraduate student at NIAT &times; Noida International University focused on strong fundamentals in HTML5, CSS3, Python, automated n8n workflows, and security-first setups.
                     </p>
                     <div class="flex-wrap">
-                      <a href="#github-link" class="pill-cta">GitHub (@mr-Ali4) &nearr;</a>
+                      <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" class="pill-cta">GitHub (@mr-Ali4) &nearr;</a>
                       <button type="button" class="pill-ghost" data-page="page-projects">Explore Projects</button>
                       <button type="button" class="pill-ghost" data-open-modal="modal-tour">Guided Tour</button>
                     </div>
@@ -1625,7 +1746,7 @@
           </div>
 
           <div class="grid-2">
-            <a href="#github-link" class="profile-card tilt-card">
+            <a href="https://www.hackerrank.com/profile/Alinishar" target="_blank" rel="noopener noreferrer" class="profile-card tilt-card">
               <div>
                 <div class="flex-between">
                   <div class="profile-icon-box" aria-hidden="true">
@@ -1641,7 +1762,7 @@
               <span class="profile-cta">View GitHub Profile &rarr;</span>
             </a>
 
-            <a href="#hackerrank-link" class="profile-card tilt-card">
+            <a href="https://www.hackerrank.com/profile/Alinishar" target="_blank" rel="noopener noreferrer" class="profile-card tilt-card">
               <div>
                 <div class="flex-between">
                   <div class="profile-icon-box" aria-hidden="true">
@@ -1939,6 +2060,7 @@
               <h3 class="card-title">AI for All: From Basic to GenAI Practice</h3>
               <p class="card-org">NVIDIA</p>
               <p class="card-text">Completed foundational to generative AI practice modules covering core concepts and real-world applications.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" data-gallery-title="NVIDIA — AI for All: From Basic to GenAI Practice" data-gallery-caption="Nov 2026 • Verified completion certificate (replace src with images/nvidia-ai.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1949,6 +2071,7 @@
               <h3 class="card-title">Gesture Tech Workshop Certificate</h3>
               <p class="card-org">NxtWave</p>
               <p class="card-text">Hands-on workshop exploring gesture-based human-computer interaction fundamentals and prototyping.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NxtWave+Gesture+Tech+Certificate" data-gallery-title="NxtWave — Gesture Tech Workshop Certificate" data-gallery-caption="Verified workshop certificate (replace src with images/nxtwave-gesture.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1959,6 +2082,7 @@
               <h3 class="card-title">Course on Python</h3>
               <p class="card-org">FutureSkills Prime (FSB)</p>
               <p class="card-text">Core Python programming covering syntax, data structures, control flow, and practical scripting.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Course+on+Python+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Course on Python" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-python.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1969,6 +2093,7 @@
               <h3 class="card-title">Full Stack Web Development Hybrid Training Program</h3>
               <p class="card-org">FutureSkills Prime (FSB)</p>
               <p class="card-text">Structured hybrid training program covering web development workflows and full-stack fundamentals.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Full+Stack+Web+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Full Stack Web Development" data-gallery-caption="Verified FSB hybrid training certificate (replace src with images/fsb-fullstack.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1979,6 +2104,7 @@
               <h3 class="card-title">Python Programming with Artificial Intelligence</h3>
               <p class="card-org">FutureSkills Prime (FSB)</p>
               <p class="card-text">Applied Python training focused on artificial intelligence concepts and introductory problem solving.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Python+with+AI+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Python with Artificial Intelligence" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-python-ai.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1989,6 +2115,7 @@
               <h3 class="card-title">Gen AI Certification Program</h3>
               <p class="card-org">FutureSkills Prime (FSB)</p>
               <p class="card-text">Certification covering generative AI principles, prompting strategies, and responsible usage.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Gen+AI+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Gen AI Certification Program" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-genai.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -1999,6 +2126,7 @@
               <h3 class="card-title">NASA Space Apps Challenge 2026</h3>
               <p class="card-org">Participation Certificate &bull; Team: THE_NOVA_KNIGHTS</p>
               <p class="card-text">Official participation certificate for collaborating in the global NASA Space Apps Challenge 2026.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+2026+Certificate" data-gallery-title="NASA Space Apps Challenge 2026 — Participation Certificate" data-gallery-caption="Team: THE_NOVA_KNIGHTS (replace src with images/nasa-space-apps-cert.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -2009,6 +2137,7 @@
               <h3 class="card-title">NIAT &times; MLH Hacktoberfest Hack Day Noida</h3>
               <p class="card-org">Participation Certificate</p>
               <p class="card-text">Official participation certificate earned during the Hacktoberfest Hack Day hosted in Noida.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NIAT+x+MLH+Hack+Day+Certificate" data-gallery-title="NIAT × MLH Hacktoberfest Hack Day Noida — Certificate" data-gallery-caption="Oct 31, 2026 (replace src with images/mlh-hackday-cert.jpg).">View Certificate &nearr;</button>
             </article>
 
             <article class="glass-card tilt-card">
@@ -2019,6 +2148,7 @@
               <h3 class="card-title">CampusCrew — Student Ambassador Certificate</h3>
               <p class="card-org">CampusCrew</p>
               <p class="card-text">Official certification awarded for becoming a CampusCrew Student Ambassador, recognizing campus outreach, representation, and community engagement.</p>
+              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=CampusCrew+Ambassador+Certificate" data-gallery-title="CampusCrew — Student Ambassador Certificate" data-gallery-caption="Official CampusCrew Ambassador credential (replace src with images/campuscrew-cert.jpg).">View Certificate &nearr;</button>
             </article>
           </div>
         </div>
@@ -2061,7 +2191,119 @@
       </div>
     </section>
 
-    <!-- PAGE 5: RESEARCH PAPERS & ATS RESUME -->
+    <!-- PAGE 5: LIVE EVENT PHOTO GALLERY -->
+    <section id="page-gallery" class="page" role="tabpanel">
+      <div class="page-stack" style="gap: 32px;">
+        <div id="live-event-gallery">
+          <div class="section-header">
+            <span class="section-eyebrow">On-Ground Moments &amp; Showcase</span>
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-sub">Filter snapshots by Events, Projects, or Certificates &amp; Else. Click any frame to inspect full size.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter gallery by category" style="margin-bottom: 22px;">
+            <button type="button" class="filter-pill gallery-filter-pill active" data-gallery-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="events" aria-pressed="false">Events</button>
+            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="projects" aria-pressed="false">Projects</button>
+            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="else" aria-pressed="false">Certificates &amp; Else</button>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <figure class="gallery-card" data-gallery-category="events">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NIAT+x+MLH+Hacktoberfest+Hack+Day" data-gallery-title="NIAT × MLH Hacktoberfest Hack Day Noida" data-gallery-caption="Oct 31, 2026 • Collaborating on the AI Secret-Word Guessing Game build in Noida." aria-label="View full photo: NIAT × MLH Hacktoberfest Hack Day Noida">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NIAT+x+MLH+Hacktoberfest+Hack+Day" alt="NIAT and MLH Hacktoberfest Hack Day Noida team session" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge">Events</span>
+                  <span style="font-size:0.74rem; color:#fdba74;">Oct 31, 2026</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">NIAT &times; MLH Hacktoberfest</h3>
+                <p class="card-text" style="font-size:0.84rem;">Live sprint session building our team's AI secret-word guessing prototype.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-gallery-category="events">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+2026+%E2%80%A2+THE_NOVA_KNIGHTS" data-gallery-title="NASA Space Apps Challenge 2026" data-gallery-caption="2026 • Team THE_NOVA_KNIGHTS prototyping ASTRA-MED astronaut telemetry." aria-label="View full photo: NASA Space Apps Challenge 2026">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NASA+Space+Apps+2026+%E2%80%A2+THE_NOVA_KNIGHTS" alt="NASA Space Apps Challenge 2026 team THE_NOVA_KNIGHTS" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge">Events</span>
+                  <span style="font-size:0.74rem; color:#fdba74;">2026</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">NASA Space Apps Challenge</h3>
+                <p class="card-text" style="font-size:0.84rem;">Team THE_NOVA_KNIGHTS collaborating on space-tech problem statements.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-gallery-category="projects">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=ASTRA-MED+%E2%80%A2+3D+Telemetry+Preview" data-gallery-title="ASTRA-MED Project Preview" data-gallery-caption="AI-Assisted 3D interactive astronaut health-monitoring & EVA suit telemetry web app." aria-label="View full photo: ASTRA-MED Project Preview">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=ASTRA-MED+%E2%80%A2+3D+Telemetry+Preview" alt="ASTRA-MED 3D telemetry web app preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge blue">Projects</span>
+                  <span style="font-size:0.74rem; color:#bfdbfe;">Web App</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">ASTRA-MED Prototype</h3>
+                <p class="card-text" style="font-size:0.84rem;">Screenshot placeholder for your live 3D astronaut telemetry project.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-gallery-category="projects">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=n8n+Daily+Tech+%26+Space+News+Workflow" data-gallery-title="n8n Daily Tech & Space News Automation" data-gallery-caption="Automated n8n workflow delivering daily curated space and technology summaries." aria-label="View full photo: n8n Automation Workflow">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=n8n+Daily+Tech+%26+Space+News+Workflow" alt="n8n daily tech and space news workflow screenshot" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge blue">Projects</span>
+                  <span style="font-size:0.74rem; color:#bfdbfe;">n8n</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">n8n News Automation</h3>
+                <p class="card-text" style="font-size:0.84rem;">Upload a screenshot of your n8n node workflow diagram here.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-gallery-category="else">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" data-gallery-title="NVIDIA — AI for All Certificate" data-gallery-caption="Verified certificate snapshot (replace src with images/nvidia-ai.jpg)." aria-label="View full photo: NVIDIA AI for All Certificate">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" alt="NVIDIA AI for All certificate" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge emerald">Certificates &amp; Else</span>
+                  <span style="font-size:0.74rem; color:#a7f3d0;">Nov 2026</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">Verified Certificates</h3>
+                <p class="card-text" style="font-size:0.84rem;">Showcase your NVIDIA, FSB, NxtWave &amp; CampusCrew badges and certificates.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-gallery-category="else">
+              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Campus+Outreach+%26+Workshops" data-gallery-title="Gesture Tech Workshop & Campus Outreach" data-gallery-caption="Hands-on human-computer interaction workshop and student ambassador outreach." aria-label="View full photo: Campus Outreach and Workshops">
+                <img src="https://placehold.co/640x400/140a07/ff6b35?text=Campus+Outreach+%26+Workshops" alt="NxtWave Gesture Tech Workshop and campus outreach" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-zoom-tag">Expand &nearr;</span>
+              </button>
+              <figcaption class="gallery-body">
+                <div class="flex-between">
+                  <span class="card-badge emerald">Certificates &amp; Else</span>
+                  <span style="font-size:0.74rem; color:#a7f3d0;">Greater Noida</span>
+                </div>
+                <h3 class="card-title" style="font-size:1.02rem;">Campus &amp; Community</h3>
+                <p class="card-text" style="font-size:0.84rem;">TRYST '27 IIT Delhi, CampusCrew outreach &amp; workshop highlights.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: RESEARCH PAPERS & ATS RESUME -->
     <section id="page-research" class="page" role="tabpanel">
       <div class="page-stack" style="gap: 44px;">
 
@@ -2197,6 +2439,7 @@
             <li><button type="button" class="footer-link" data-page="page-experience">Experience &amp; Volunteer</button></li>
             <li><button type="button" class="footer-link" data-page="page-projects">Projects</button></li>
             <li><button type="button" class="footer-link" data-page="page-credentials">Credentials &amp; Events</button></li>
+            <li><button type="button" class="footer-link" data-page="page-gallery">Gallery</button></li>
             <li><button type="button" class="footer-link" data-page="page-research">Research &amp; Resume</button></li>
           </ul>
         </div>
@@ -2213,7 +2456,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Shaik Alinishar. All rights reserved.</span>
+        <span>&copy; 2026 Shaik Alinishar. All rights reserved. &bull; Last updated: Dec 27, 2026</span>
 
         <div class="footer-bottom-right">
           <div class="footer-bottom-links">
@@ -2227,17 +2470,17 @@
           </div>
 
           <div class="social-icons-row" aria-label="Social Media Links">
-            <a href="https://github.com/mr-Ali4" class="social-icon-btn" aria-label="GitHub (@mr-Ali4)" title="GitHub (@mr-Ali4)">
+            <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub (@mr-Ali4)" title="GitHub (@mr-Ali4)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
               </svg>
             </a>
-            <a href="https://www.linkedin.com/in/shaik-alinishar" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/shaik-alinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
             </a>
-            <a href="https://www.instagram.com/shaik_ali827/" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+            <a href="https://www.instagram.com/shaik_ali827/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
               </svg>
@@ -2264,13 +2507,60 @@
         <li><strong style="color:#ffffff;">Campus:</strong> Greater Noida, Uttar Pradesh, India</li>
         <li><strong style="color:#ffffff;">Hometown:</strong> Pulivendula, Kadapa, Andhra Pradesh</li>
         <li><strong style="color:#ffffff;">Email:</strong> <a href="mailto:Portfolio.shaikalinishar.enquirer948@aleeas.com" style="color:#fdba74; text-decoration:underline;">Portfolio.shaikalinishar.enquirer948@aleeas.com</a></li>
-        <li><strong style="color:#ffffff;">GitHub:</strong> <a href="https://github.com/mr-Ali4" style="color:#fdba74; text-decoration:underline;">@mr-Ali4</a></li>
+        <li><strong style="color:#ffffff;">GitHub:</strong> <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" style="color:#fdba74; text-decoration:underline;">@mr-Ali4</a></li>
         <li><strong style="color:#ffffff;">Microsoft Learn:</strong> shaikalinishar</li>
       </ul>
 
       <div class="direct-email-card">
         <p style="margin-bottom: 8px; color: #e4e4e7;">Prefer direct email? Reach out for collaborations, hackathons, or open-source projects.</p>
-        <a href="mailto:Portfolio.shaikalinishar.enquirer948@aleeas.com" class="direct-email-address" style="margin-bottom: 0;">Portfolio.shaikalinishar.enquirer948@aleeas.com</a>
+        <div class="copy-email-row">
+          <a href="mailto:Portfolio.shaikalinishar.enquirer948@aleeas.com" class="direct-email-address" id="email-to-copy" style="margin-bottom: 0;">Portfolio.shaikalinishar.enquirer948@aleeas.com</a>
+          <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address">Copy Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Event Photo Lightbox Modal -->
+  <div id="modal-gallery" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-gallery">
+    <div class="modal-box" style="max-width: 720px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close photo preview">&times;</button>
+      <span class="section-eyebrow">Event Snapshot</span>
+      <h3 id="title-gallery">Event Photo</h3>
+      <img id="lightbox-image" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <p id="lightbox-caption" style="margin-bottom: 14px;"></p>
+      <button type="button" class="pill-cta" data-close-modal>Close Preview</button>
+    </div>
+  </div>
+
+  <!-- Guided Tour Modal -->
+  <div id="modal-tour" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-tour">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close guided tour">&times;</button>
+      <span class="section-eyebrow">Quick Walkthrough</span>
+      <h3 id="title-tour">Portfolio Guided Tour</h3>
+      <div class="tour-step-panel active" data-tour-step="0">
+        <strong>1. Navigate via Tabs</strong>
+        <p style="margin-bottom:0;">Switch cleanly between Home, Experience, Projects, Credentials, Gallery, and Research &amp; Resume without page reloads.</p>
+      </div>
+      <div class="tour-step-panel" data-tour-step="1">
+        <strong>2. Filter Projects &amp; Gallery</strong>
+        <p style="margin-bottom:0;">Use the filter pills to separate hand-coded builds from AI-assisted prototypes, or browse gallery snapshots by category.</p>
+      </div>
+      <div class="tour-step-panel" data-tour-step="2">
+        <strong>3. Preview Certificates &amp; Resume</strong>
+        <p style="margin-bottom:0;">Click any certificate button for a full-size safe lightbox preview, or print a clean B&amp;W ATS resume from the Research tab.</p>
+      </div>
+      <div class="flex-between" style="margin-top: 12px;">
+        <div class="tour-dots" aria-hidden="true">
+          <span class="tour-dot active" data-tour-dot="0"></span>
+          <span class="tour-dot" data-tour-dot="1"></span>
+          <span class="tour-dot" data-tour-dot="2"></span>
+        </div>
+        <div class="flex-wrap">
+          <button type="button" class="pill-ghost" id="tour-prev">Previous</button>
+          <button type="button" class="pill-cta" id="tour-next">Next</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2278,81 +2568,31 @@
   <!-- Privacy Policy Modal -->
   <div id="modal-privacy" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-privacy">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      <span class="section-eyebrow">Legal</span>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close privacy policy">&times;</button>
+      <span class="section-eyebrow">Privacy</span>
       <h3 id="title-privacy">Privacy Policy</h3>
-      <p>Your privacy is respected on this portfolio:</p>
-      <ul>
-        <li><strong style="color:#ffffff;">No Data Collection:</strong> This static portfolio does not store, transmit, or sell visitor data.</li>
-        <li><strong style="color:#ffffff;">No Third-Party Trackers:</strong> No analytics scripts, advertising pixels, or external CDN requests are loaded.</li>
-        <li><strong style="color:#ffffff;">Direct Alias Contact:</strong> Email inquiries use a forwarding alias so primary mailboxes remain private.</li>
-      </ul>
-      <button type="button" class="pill-cta" data-close-modal style="margin-top:8px;">Close</button>
+      <p>This portfolio is a static site with zero analytics, zero tracking cookies, zero backend databases, and zero data collection forms.</p>
+      <p style="margin-bottom:0;">Contact is handled solely via a forwarding email alias (SimpleLogin) to protect personal contact details.</p>
     </div>
   </div>
 
   <!-- Terms & Conditions Modal -->
   <div id="modal-terms" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-terms">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close terms and conditions">&times;</button>
       <span class="section-eyebrow">Legal</span>
       <h3 id="title-terms">Terms &amp; Conditions</h3>
-      <p>By viewing this portfolio, you acknowledge the following:</p>
-      <ul>
-        <li><strong style="color:#ffffff;">Content Ownership:</strong> All personal information, project summaries, and resume details belong to Shaik Alinishar.</li>
-        <li><strong style="color:#ffffff;">Accuracy:</strong> All listed credentials, roles, and projects represent verified personal milestones as of December 2026.</li>
-        <li><strong style="color:#ffffff;">Placeholder Links:</strong> Social media icons use safe local placeholders until public profile URLs are plugged in.</li>
-      </ul>
-      <button type="button" class="pill-cta" data-close-modal style="margin-top:8px;">Close</button>
+      <p>All portfolio content, layouts, and listed builds represent genuine student work by Shaik Alinishar. AI-assisted prototypes are explicitly labeled for transparency.</p>
     </div>
   </div>
 
   <!-- Cookie Policy Modal -->
   <div id="modal-cookies" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-cookies">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      <span class="section-eyebrow">Legal</span>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close cookie policy">&times;</button>
+      <span class="section-eyebrow">Cookies</span>
       <h3 id="title-cookies">Cookie Policy</h3>
-      <p>This portfolio uses <strong style="color:#ffffff;">no tracking cookies</strong>, no session cookies, and no browser storage for advertising or analytics.</p>
-      <p>All navigation, filtering, and modal states are handled purely in memory during your current visit.</p>
-      <button type="button" class="pill-cta" data-close-modal style="margin-top:8px;">Close</button>
-    </div>
-  </div>
-
-  <!-- Interactive 3-Step Replay Tour Modal -->
-  <div id="modal-tour" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-tour">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      <span class="section-eyebrow">Interactive Tour</span>
-      <h3 id="title-tour">Portfolio Walkthrough (3 Steps)</h3>
-
-      <div class="tour-step-panel active" data-tour-step="0">
-        <strong>Step 1 of 3: Home &amp; 3D Showcase</strong>
-        <p style="margin:0;">Move your mouse over the tilted 3D monitor and cards to see subtle perspective tilt. Scroll down for Achievements, Education, the 12-day Winter Break Sprint, Skills, Coding Profiles, Daily Setup, and FAQ.</p>
-      </div>
-
-      <div class="tour-step-panel" data-tour-step="1">
-        <strong>Step 2 of 3: Experience, Projects &amp; Credentials</strong>
-        <p style="margin:0;">Switch tabs in the navbar to explore TRYST '27 IIT Delhi, CampusCrew, MLSA, filterable real projects, AI-assisted prototypes, 9 verified certificates, and 2 hackathon events.</p>
-      </div>
-
-      <div class="tour-step-panel" data-tour-step="2">
-        <strong>Step 3 of 3: Research Vault &amp; Printable Resume</strong>
-        <p style="margin:0;">Open the Research &amp; Resume tab to view future publication areas and click <em>Print / Save as PDF</em> for a crisp black-and-white ATS-friendly resume.</p>
-      </div>
-
-      <div class="flex-between" style="margin-top: 8px;">
-        <div class="tour-dots" aria-hidden="true">
-          <span class="tour-dot active" data-tour-dot="0"></span>
-          <span class="tour-dot" data-tour-dot="1"></span>
-          <span class="tour-dot" data-tour-dot="2"></span>
-        </div>
-        <div class="flex-wrap">
-          <button type="button" class="pill-ghost" id="tour-skip" data-close-modal>Skip</button>
-          <button type="button" class="pill-ghost" id="tour-prev">Prev</button>
-          <button type="button" class="pill-cta" id="tour-next">Next</button>
-        </div>
-      </div>
+      <p style="margin-bottom:0;">This site does <strong>not</strong> set or read any first-party or third-party tracking cookies, localStorage, or sessionStorage.</p>
     </div>
   </div>
 
@@ -2488,6 +2728,10 @@
         document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
           m.classList.remove('open');
         });
+        if (lightboxImg) {
+          lightboxImg.removeAttribute('src');
+          lightboxImg.alt = '';
+        }
         activeModal = null;
         document.body.style.overflow = '';
         if (!skipFocusRestore && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -2567,6 +2811,93 @@
       if (printBtn) {
         printBtn.addEventListener('click', function () {
           window.print();
+        });
+      }
+
+      /* 7. Safe Lightbox Preview for Live Event Gallery (Strict URL Allowlist + textContent only) */
+      var lightboxImg = document.getElementById('lightbox-image');
+      var lightboxTitle = document.getElementById('title-gallery');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== 'string' || !src) return false;
+        var clean = src.trim();
+        if (/^(javascript|data|vbscript|file):/i.test(clean)) return false;
+        if (clean.indexOf('..') !== -1) return false;
+        return /^[a-zA-Z0-9_./-]+\.(png|jpg|jpeg|webp|svg)$/i.test(clean) ||
+               /^https:\/\/placehold\.co\/[a-zA-Z0-9_./?=&+%:-]+$/i.test(clean);
+      }
+
+      document.querySelectorAll('[data-gallery-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-gallery-src') || '';
+          var title = btn.getAttribute('data-gallery-title') || 'Event Photo';
+          var caption = btn.getAttribute('data-gallery-caption') || '';
+
+          if (lightboxTitle) lightboxTitle.textContent = title;
+          if (lightboxCaption) lightboxCaption.textContent = caption;
+          if (lightboxImg) {
+            lightboxImg.alt = title;
+            if (isSafeImageSrc(src)) {
+              lightboxImg.src = src;
+            } else {
+              lightboxImg.removeAttribute('src');
+            }
+          }
+          openModal('modal-gallery');
+        });
+      });
+
+      /* 8. Gallery Category Filter Pills (All / Events / Projects / Certificates & Else) */
+      var galleryFilterPills = document.querySelectorAll('.gallery-filter-pill[data-gallery-filter]');
+      var galleryCards = document.querySelectorAll('#gallery-grid .gallery-card[data-gallery-category]');
+
+      galleryFilterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var selected = pill.getAttribute('data-gallery-filter');
+
+          galleryFilterPills.forEach(function (p) {
+            var isSelected = p === pill;
+            p.classList.toggle('active', isSelected);
+            p.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          });
+
+          galleryCards.forEach(function (card) {
+            var cat = card.getAttribute('data-gallery-category');
+            var show = selected === 'all' || cat === selected;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      /* 9. Safe One-Click Copy Email Button */
+      var copyEmailBtn = document.getElementById('copy-email-btn');
+      var emailToCopy = document.getElementById('email-to-copy');
+
+      if (copyEmailBtn && emailToCopy) {
+        copyEmailBtn.addEventListener('click', function () {
+          var text = (emailToCopy.textContent || '').trim();
+          if (!text) return;
+
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          try {
+            document.execCommand('copy');
+            copyEmailBtn.textContent = 'Copied!';
+          } catch (err) {
+            copyEmailBtn.textContent = 'Select & Copy';
+          } finally {
+            document.body.removeChild(textarea);
+            setTimeout(function () {
+              copyEmailBtn.textContent = 'Copy Email';
+            }, 2200);
+          }
         });
       }
     })();
