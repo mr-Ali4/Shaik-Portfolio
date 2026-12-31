@@ -8,10 +8,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="theme-color" content="#ff4500" />
-  <meta name="description" content="Shaik Alinishar — First-Year B.Tech CSE (AI & Data Science) Student at NIAT × Noida International University. 3D-inspired multi-page portfolio." />
+  <meta name="description" content="Shaik Alinishar — First-Year B.Tech CSE (AI & Data Science) Student at NIAT × Noida International University. 3D-inspired single-page portfolio." />
   <meta property="og:title" content="Shaik Alinishar — 3D Portfolio | CSE (AI & DS)" />
   <meta property="og:description" content="First-Year B.Tech CSE (AI & DS) building Web, Python CLI tools, and n8n Automation workflows." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shaikalinishar.github.io/Shaik-Portfolio/" />
+  <meta property="og:image" content="https://placehold.co/1200x630/140a07/ff6b35?text=Shaik+Alinishar+%E2%80%A2+3D+Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shaik Alinishar — 3D Portfolio | CSE (AI & DS)" />
+  <meta name="twitter:description" content="First-Year B.Tech CSE (AI & DS) building Web, Python CLI tools, and n8n Automation workflows." />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/140a07/ff6b35?text=Shaik+Alinishar+%E2%80%A2+3D+Portfolio" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Shaik Alinishar — 3D Portfolio | CSE (AI &amp; DS)</title>
 
@@ -35,7 +41,104 @@
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-pill: 999px;
-      --max-w: 1120px;
+      --max-w: 1360px;
+    }
+
+    /* Ambient 3D floating background glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      will-change: transform;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-1 {
+      width: 520px;
+      height: 520px;
+      background: #ff4500;
+      top: -120px;
+      left: -140px;
+    }
+
+    .ambient-orb-2 {
+      width: 460px;
+      height: 460px;
+      background: #ff8c52;
+      top: 42%;
+      right: -140px;
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .ambient-orb-3 {
+      width: 540px;
+      height: 540px;
+      background: #c83204;
+      bottom: -160px;
+      left: 22%;
+      animation-delay: -11s;
+      animation-duration: 25s;
+    }
+
+    @keyframes orbFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(40px, -30px, 0) scale(1.08); }
+      100% { transform: translate3d(-30px, 45px, 0) scale(0.95); }
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Subtle 3D float on the hero monitor */
+    @keyframes monitorFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .perspective-wrap {
+      animation: monitorFloat 7s ease-in-out infinite;
+    }
+
+    /* Scroll-triggered 3D Reveal Animations */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(10deg) translateY(36px) scale(0.97);
+      transform-origin: center top;
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
+      .perspective-wrap {
+        animation: none !important;
+      }
+      .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     *, *::before, *::after {
@@ -189,7 +292,7 @@
     .section-sub {
       font-size: 0.94rem;
       color: #d4d4d8;
-      max-width: 680px;
+      max-width: 720px;
       margin-top: 8px;
       line-height: 1.6;
     }
@@ -282,7 +385,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: #e4e4e7;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
@@ -347,34 +450,21 @@
     }
 
     /* =========================================================
-       4. MULTI-PAGE SPA VIEWS
+       4. SINGLE-PAGE CONTINUOUS SCROLL VIEWS
        ========================================================= */
     main {
       padding-top: 104px;
       padding-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
     }
 
     .page {
-      display: none;
+      display: block;
       scroll-margin-top: 104px;
       padding-top: 20px;
       margin-top: 0;
-    }
-
-    .page.active {
-      display: block;
-      animation: pageEnter3D 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes pageEnter3D {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .page-stack {
@@ -422,7 +512,7 @@
 
     .perspective-wrap {
       width: 100%;
-      max-width: 980px;
+      max-width: 1080px;
       perspective: 1400px;
       position: relative;
       z-index: 2;
@@ -580,7 +670,8 @@
     .stat-card,
     .sprint-card,
     .profile-card,
-    .uses-card {
+    .uses-card,
+    .social-media-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
@@ -593,11 +684,59 @@
       transition: transform 0.2s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e4e4e7;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link-btn:hover {
+      background: rgba(255, 69, 0, 0.22);
+      border-color: var(--accent-warm);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .project-link-btn.primary {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .project-link-btn.primary:hover {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+    }
+
     .glass-card:hover,
     .stat-card:hover,
     .sprint-card:hover,
     .profile-card:hover,
-    .uses-card:hover {
+    .uses-card:hover,
+    .social-media-card:hover {
       border-color: var(--card-border-hover);
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.75), 0 0 26px rgba(255, 69, 0, 0.18);
     }
@@ -610,7 +749,7 @@
     .spotlight-strip {
       margin-top: 24px;
       width: 100%;
-      max-width: 980px;
+      max-width: 1080px;
       padding: 14px 24px;
       display: flex;
       align-items: center;
@@ -712,6 +851,65 @@
       background: rgba(255, 69, 0, 0.18);
       border-color: rgba(255, 110, 45, 0.48);
       color: #ffedd5;
+    }
+
+    /* Social Media Cards */
+    .social-media-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .social-handle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 110, 45, 0.28);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .social-handle-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fdba74;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-decoration: underline;
+    }
+
+    .social-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-orange);
+      border: 1px solid var(--accent-orange);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+      transform: translateY(-1px);
     }
 
     /* Project Filter Pills */
@@ -1027,14 +1225,14 @@
     .social-icons-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-top: 6px;
     }
 
     .social-icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 115, 50, 0.32);
@@ -1201,7 +1399,6 @@
       margin-bottom: 14px;
     }
 
-    /* Direct Email Card inside Let's Talk Modal */
     .direct-email-card {
       margin-top: 16px;
       padding: 18px;
@@ -1220,7 +1417,6 @@
       margin-bottom: 14px;
     }
 
-    /* Interactive 3-Step Tour */
     .tour-step-panel {
       display: none;
       background: rgba(255, 255, 255, 0.05);
@@ -1373,6 +1569,7 @@
     }
 
     .copy-btn {
+      flex-shrink: 0;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 115, 50, 0.42);
       color: #ffffff;
@@ -1389,7 +1586,7 @@
       border-color: var(--accent-orange);
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .nav-tabs {
         flex-wrap: wrap;
       }
@@ -1417,7 +1614,7 @@
 
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
-      .site-header, .site-footer, .no-print, #research-vault, .modal-overlay, .back-to-top, .skip-link { display: none !important; }
+      .site-header, .site-footer, .no-print, .modal-overlay, .back-to-top, .skip-link { display: none !important; }
       main { padding: 0 !important; }
       .page { display: none !important; }
       #page-research { display: block !important; padding-bottom: 0 !important; }
@@ -1426,6 +1623,13 @@
   </style>
 </head>
 <body>
+
+  <!-- Ambient 3D Depth Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
 
   <!-- Skip to Main Content (Accessibility) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1447,9 +1651,14 @@
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-page="page-home">Home</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-experience">Experience &amp; Volunteer</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-projects">Projects</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-credentials">Credentials &amp; Events</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-tools">Tools</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-credentials">Credentials</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-gallery">Gallery</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-research">Research &amp; Resume</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-research">Resume</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-social">Social</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-faq">FAQ</button>
+        <button type="button" class="nav-tab" data-open-modal="modal-privacy">Policies</button>
+        <button type="button" class="nav-tab" data-open-modal="modal-tour">Tour</button>
       </div>
 
       <button type="button" class="pill-cta" data-open-modal="modal-contact">Let's Talk</button>
@@ -1457,7 +1666,7 @@
   </header>
 
   <!-- =========================================================
-       MAIN MULTI-PAGE CONTENT
+       MAIN SINGLE-PAGE CONTENT
        ========================================================= -->
   <main id="main-content" class="container">
 
@@ -1496,7 +1705,7 @@
                       I am Shaik Alinishar — an undergraduate student at NIAT &times; Noida International University focused on strong fundamentals in HTML5, CSS3, Python, automated n8n workflows, and security-first setups.
                     </p>
                     <div class="flex-wrap">
-                      <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" class="pill-cta">GitHub (@mr-Ali4) &nearr;</a>
+                      <a href="https://github.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="pill-cta">GitHub (@shaikalinishar) &nearr;</a>
                       <button type="button" class="pill-ghost" data-page="page-projects">Explore Projects</button>
                       <button type="button" class="pill-ghost" data-open-modal="modal-tour">Guided Tour</button>
                     </div>
@@ -1550,9 +1759,9 @@
 
           <div class="grid-4">
             <div class="stat-card tilt-card">
-              <span class="stat-number">9</span>
+              <span class="stat-number">10</span>
               <span class="stat-label">Verified Certificates</span>
-              <p class="stat-desc">NVIDIA, NxtWave, FutureSkills Prime (FSB), CampusCrew &amp; Hackathons</p>
+              <p class="stat-desc">NVIDIA, NxtWave, FutureSkills Prime (FSB), CampusCrew, IIT Delhi &amp; Hackathons</p>
             </div>
 
             <div class="stat-card tilt-card">
@@ -1568,7 +1777,7 @@
             </div>
 
             <div class="stat-card tilt-card">
-              <span class="stat-number">5+</span>
+              <span class="stat-number">7+</span>
               <span class="stat-label">Real Builds</span>
               <p class="stat-desc">Web, Python CLI &amp; n8n Automation Projects</p>
             </div>
@@ -1624,7 +1833,7 @@
           </div>
         </div>
 
-        <!-- 4. CURRENTLY LEARNING ROADMAP (NO JAVASCRIPT) -->
+        <!-- 4. CURRENTLY LEARNING ROADMAP -->
         <div>
           <div class="section-header">
             <span class="section-eyebrow">Active Focus</span>
@@ -1679,7 +1888,7 @@
           </div>
         </div>
 
-        <!-- 5. TECHNICAL SKILLS & FOCUS AREAS (NO JAVASCRIPT) -->
+        <!-- 5. TECHNICAL SKILLS & FOCUS AREAS -->
         <div>
           <div class="section-header">
             <span class="section-eyebrow">Real Proficiency</span>
@@ -1746,7 +1955,7 @@
           </div>
 
           <div class="grid-2">
-            <a href="https://www.hackerrank.com/profile/Alinishar" target="_blank" rel="noopener noreferrer" class="profile-card tilt-card">
+            <a href="https://github.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="profile-card tilt-card">
               <div>
                 <div class="flex-between">
                   <div class="profile-icon-box" aria-hidden="true">
@@ -1754,7 +1963,7 @@
                       <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
                     </svg>
                   </div>
-                  <span class="card-badge neutral">@mr-Ali4</span>
+                  <span class="card-badge neutral">@shaikalinishar</span>
                 </div>
                 <h3 class="card-title">GitHub</h3>
                 <p class="card-text">Source code for Python CLI utilities, HTML5/CSS3 web pages, and upcoming C++/DSA repositories.</p>
@@ -1770,74 +1979,13 @@
                       <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm3.5 14.5h-2v-3.5h-3v3.5h-2v-9h2v3.5h3V7.5h2v9z"/>
                     </svg>
                   </div>
-                  <span class="card-badge emerald">Python Practice</span>
+                  <span class="card-badge emerald">@Alinishar</span>
                 </div>
                 <h3 class="card-title">HackerRank</h3>
                 <p class="card-text">Consistent Python problem-solving challenges focused on data types, loops, functions, and clean logic.</p>
               </div>
               <span class="profile-cta">View HackerRank Profile &rarr;</span>
             </a>
-          </div>
-        </div>
-
-        <!-- 7. TECH STACK & SETUP ("USES") -->
-        <div>
-          <div class="section-header">
-            <span class="section-eyebrow">Daily Environment</span>
-            <h2 class="section-title">Tech Stack &amp; Setup ("Uses")</h2>
-            <p class="section-sub">The exact software and workflow tools I rely on every day to build, automate, and document.</p>
-          </div>
-
-          <div class="grid-2">
-            <div class="uses-card tilt-card">
-              <span class="card-badge emerald">Development &amp; Automation</span>
-              <h3 class="card-title">VS Code, Git &amp; GitHub, n8n Workflows</h3>
-              <p class="card-org">Core Daily Toolchain</p>
-              <p class="card-text">
-                Visual Studio Code for clean HTML5/CSS3/Python authoring, Git &amp; GitHub for version control, and n8n Workflows for event-driven automation pipelines.
-              </p>
-            </div>
-
-            <div class="uses-card tilt-card">
-              <span class="card-badge blue">Documentation &amp; Design</span>
-              <h3 class="card-title">Google Docs &amp; Canva</h3>
-              <p class="card-org">Writing &amp; Visual Communication</p>
-              <p class="card-text">
-                Google Docs for structured study notes and sprint tracking, paired with Canva for clean event posters and campus outreach visuals.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. FAQ ACCORDION -->
-        <div>
-          <div class="section-header">
-            <span class="section-eyebrow">Quick Answers</span>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-sub">Common questions regarding collaborations, hackathons, roles, and contacting me.</p>
-          </div>
-
-          <div class="faq-stack">
-            <details class="faq-item">
-              <summary>Are you open to hackathon teams?</summary>
-              <div class="faq-answer">
-                Yes! I actively participate in hackathons (including NASA Space Apps Challenge 2026 and NIAT &times; MLH Hacktoberfest Hack Day) and welcome collaborative student builds in Python, HTML5/CSS3, and n8n workflow automation.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary>What roles or opportunities are you looking for?</summary>
-              <div class="faq-answer">
-                As a First-Year B.Tech CSE (AI &amp; Data Science) student (Class of 2030), I am focused on open-source contributions, beginner-friendly developer internships, campus ambassador initiatives, and technical community projects.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary>How can someone reach you?</summary>
-              <div class="faq-answer">
-                Click the <strong>"Let's Talk"</strong> button in the top navigation bar or open <strong>Contact Details</strong> in the footer to email me directly at <code>Portfolio.shaikalinishar.enquirer948@aleeas.com</code>, or connect on GitHub (<code>@mr-Ali4</code>) and Microsoft Learn (<code>shaikalinishar</code>).
-              </div>
-            </details>
           </div>
         </div>
 
@@ -1918,7 +2066,6 @@
           <button type="button" class="filter-pill" data-filter="ai-assisted" aria-pressed="false">AI-Assisted</button>
         </div>
 
-        <!-- HAND-CODED / CORE BUILDS -->
         <div id="core-projects-section">
           <div class="grid-3" id="projects-grid">
             <article class="glass-card tilt-card project-card" data-category="web">
@@ -1975,18 +2122,39 @@
                 Introductory web-based bookmark manager built prior to Semester 1 to organize links and resources.
               </p>
             </article>
+
+            <article class="glass-card tilt-card project-card" data-category="python">
+              <div class="flex-between">
+                <span class="card-badge emerald">Python CLI</span>
+                <span style="font-size:0.74rem; color:#a1a1aa;">Python</span>
+              </div>
+              <h3 class="card-title">Retro-Style Terminal Game</h3>
+              <p class="card-text">
+                Classic terminal-based retro game built in Python featuring interactive console gameplay and text-based controls.
+              </p>
+            </article>
+
+            <article class="glass-card tilt-card project-card" data-category="python">
+              <div class="flex-between">
+                <span class="card-badge emerald">Python CLI</span>
+                <span style="font-size:0.74rem; color:#a1a1aa;">Python</span>
+              </div>
+              <h3 class="card-title">Mini Terminal Chatbot</h3>
+              <p class="card-text">
+                Lightweight terminal-based Python chatbot built to handle interactive prompts and automated conversational replies.
+              </p>
+            </article>
           </div>
         </div>
 
-        <!-- DEDICATED AI-ASSISTED PROJECTS SUBSECTION -->
-        <div id="ai-assisted-projects" style="margin-top: 24px;">
+        <div id="ai-assisted-projects" style="margin-top: 20px;">
           <div class="section-header" style="margin-bottom: 18px;">
             <span class="section-eyebrow">Transparency &amp; Prototyping</span>
-            <h3 class="section-title" style="font-size: clamp(1.5rem, 2.8vw, 2.1rem);">AI-Assisted Projects</h3>
+            <h3 class="section-title" style="font-size: clamp(1.35rem, 2.5vw, 1.85rem);">AI-Assisted Projects</h3>
             <p class="section-sub">Prototypes &amp; hackathon builds created with AI assistance &mdash; clearly labeled for transparency.</p>
           </div>
 
-          <div class="grid-2" id="ai-projects-grid">
+          <div class="grid-2">
             <article class="glass-card tilt-card project-card" data-category="ai-assisted">
               <div class="flex-between">
                 <span class="card-badge">AI-Assisted</span>
@@ -2036,374 +2204,524 @@
             </article>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- PAGE 4: CREDENTIALS & EVENTS -->
-    <section id="page-credentials" class="page" role="tabpanel">
-      <div class="page-stack" style="gap: 44px;">
-
-        <!-- VERIFIED CERTIFICATES (9 CARDS) -->
-        <div>
-          <div class="section-header">
-            <span class="section-eyebrow">Verified Learning</span>
-            <h2 class="section-title">Verified Certificates (9)</h2>
-            <p class="section-sub">Official completion, ambassador, and participation certificates earned across AI, Python, Web Development, campus leadership, and hackathons.</p>
-          </div>
-
-          <div class="grid-2">
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge emerald">AI &amp; GenAI</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">Nov 2026</span>
-              </div>
-              <h3 class="card-title">AI for All: From Basic to GenAI Practice</h3>
-              <p class="card-org">NVIDIA</p>
-              <p class="card-text">Completed foundational to generative AI practice modules covering core concepts and real-world applications.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" data-gallery-title="NVIDIA — AI for All: From Basic to GenAI Practice" data-gallery-caption="Nov 2026 • Verified completion certificate (replace src with images/nvidia-ai.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge">Workshop</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">Verified</span>
-              </div>
-              <h3 class="card-title">Gesture Tech Workshop Certificate</h3>
-              <p class="card-org">NxtWave</p>
-              <p class="card-text">Hands-on workshop exploring gesture-based human-computer interaction fundamentals and prototyping.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NxtWave+Gesture+Tech+Certificate" data-gallery-title="NxtWave — Gesture Tech Workshop Certificate" data-gallery-caption="Verified workshop certificate (replace src with images/nxtwave-gesture.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge blue">Programming</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">FSB Certified</span>
-              </div>
-              <h3 class="card-title">Course on Python</h3>
-              <p class="card-org">FutureSkills Prime (FSB)</p>
-              <p class="card-text">Core Python programming covering syntax, data structures, control flow, and practical scripting.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Course+on+Python+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Course on Python" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-python.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge blue">Web Development</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">FSB Certified</span>
-              </div>
-              <h3 class="card-title">Full Stack Web Development Hybrid Training Program</h3>
-              <p class="card-org">FutureSkills Prime (FSB)</p>
-              <p class="card-text">Structured hybrid training program covering web development workflows and full-stack fundamentals.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Full+Stack+Web+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Full Stack Web Development" data-gallery-caption="Verified FSB hybrid training certificate (replace src with images/fsb-fullstack.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge emerald">Python &amp; AI</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">FSB Certified</span>
-              </div>
-              <h3 class="card-title">Python Programming with Artificial Intelligence</h3>
-              <p class="card-org">FutureSkills Prime (FSB)</p>
-              <p class="card-text">Applied Python training focused on artificial intelligence concepts and introductory problem solving.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Python+with+AI+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Python with Artificial Intelligence" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-python-ai.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge emerald">Generative AI</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">FSB Certified</span>
-              </div>
-              <h3 class="card-title">Gen AI Certification Program</h3>
-              <p class="card-org">FutureSkills Prime (FSB)</p>
-              <p class="card-text">Certification covering generative AI principles, prompting strategies, and responsible usage.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=FSB+Gen+AI+Certificate" data-gallery-title="FutureSkills Prime (FSB) — Gen AI Certification Program" data-gallery-caption="Verified FSB certificate (replace src with images/fsb-genai.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge">Hackathon</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">2026</span>
-              </div>
-              <h3 class="card-title">NASA Space Apps Challenge 2026</h3>
-              <p class="card-org">Participation Certificate &bull; Team: THE_NOVA_KNIGHTS</p>
-              <p class="card-text">Official participation certificate for collaborating in the global NASA Space Apps Challenge 2026.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+2026+Certificate" data-gallery-title="NASA Space Apps Challenge 2026 — Participation Certificate" data-gallery-caption="Team: THE_NOVA_KNIGHTS (replace src with images/nasa-space-apps-cert.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge">Hackathon</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">Oct 31, 2026</span>
-              </div>
-              <h3 class="card-title">NIAT &times; MLH Hacktoberfest Hack Day Noida</h3>
-              <p class="card-org">Participation Certificate</p>
-              <p class="card-text">Official participation certificate earned during the Hacktoberfest Hack Day hosted in Noida.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NIAT+x+MLH+Hack+Day+Certificate" data-gallery-title="NIAT × MLH Hacktoberfest Hack Day Noida — Certificate" data-gallery-caption="Oct 31, 2026 (replace src with images/mlh-hackday-cert.jpg).">View Certificate &nearr;</button>
-            </article>
-
-            <article class="glass-card tilt-card">
-              <div class="flex-between">
-                <span class="card-badge emerald">Ambassador Credential</span>
-                <span style="font-size:0.74rem; color:#a1a1aa;">Verified</span>
-              </div>
-              <h3 class="card-title">CampusCrew — Student Ambassador Certificate</h3>
-              <p class="card-org">CampusCrew</p>
-              <p class="card-text">Official certification awarded for becoming a CampusCrew Student Ambassador, recognizing campus outreach, representation, and community engagement.</p>
-              <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=CampusCrew+Ambassador+Certificate" data-gallery-title="CampusCrew — Student Ambassador Certificate" data-gallery-caption="Official CampusCrew Ambassador credential (replace src with images/campuscrew-cert.jpg).">View Certificate &nearr;</button>
-            </article>
-          </div>
+    <!-- PAGE 4: TOOLS -->
+    <section id="page-tools" class="page" role="tabpanel">
+      <div class="page-stack" style="gap: 28px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-eyebrow">Everyday Workflow</span>
+          <h2 class="section-title">Tools</h2>
+          <p class="section-sub">The core editors, automation platforms, and utilities I use to build, organize, and ship projects.</p>
         </div>
 
-        <!-- EVENT PARTICIPATION (2 CARDS) -->
-        <div>
-          <div class="section-header">
-            <span class="section-eyebrow">Hackathons &amp; Collaboration</span>
-            <h2 class="section-title">Event Participation (2)</h2>
-            <p class="section-sub">Hands-on team events focused on rapid prototyping, collaboration, and learning under deadlines.</p>
+        <div class="grid-3">
+          <article class="glass-card tilt-card">
+            <span class="card-badge emerald">Editor</span>
+            <h3 class="card-title">VS Code</h3>
+            <p class="card-text">Primary code editor for writing clean HTML5, CSS3, Python, and C++ with lightweight extensions.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge neutral">Version Control</span>
+            <h3 class="card-title">Git &amp; GitHub</h3>
+            <p class="card-text">Tracks code changes, manages repositories, and hosts live static sites via GitHub Pages.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge">Automation</span>
+            <h3 class="card-title">n8n</h3>
+            <p class="card-text">Visual workflow automation tool used to build scheduled tech and space news email digests.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge">Automation</span>
+            <h3 class="card-title">Activepieces</h3>
+            <p class="card-text">Open-source no-code automation platform used for building AI-ready workflows and app integrations.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">Docs &amp; Notes</span>
+            <h3 class="card-title">Google Workspace</h3>
+            <p class="card-text">Used for study notes, sprint checklists, documentation, and collaborative team planning.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge">Design</span>
+            <h3 class="card-title">Canva</h3>
+            <p class="card-text">Quick graphic design tool for creating event posters, social banners, and campus outreach visuals.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge emerald">Privacy</span>
+            <h3 class="card-title">SimpleLogin</h3>
+            <p class="card-text">Email alias forwarding service that keeps my personal inbox private on public portfolio links.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">AI Assistant</span>
+            <h3 class="card-title">Gemini</h3>
+            <p class="card-text">Used for coding assistance, rapid prototyping, debugging, and structuring technical ideas.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge emerald">AI Assistant</span>
+            <h3 class="card-title">ChatGPT</h3>
+            <p class="card-text">Brainstorming, concept breakdowns, prompt refinement, and quick learning support across subjects.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge">AI Assistant</span>
+            <h3 class="card-title">Claude</h3>
+            <p class="card-text">Long-form reasoning, code reviews, documentation drafting, and clean refactoring workflows.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">AI Research</span>
+            <h3 class="card-title">Perplexity</h3>
+            <p class="card-text">Source-backed web research for staying updated on AI tools, frameworks, and hackathon topics.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge">Presentations</span>
+            <h3 class="card-title">Gamma</h3>
+            <p class="card-text">AI-powered deck builder for quickly creating clean project pitches and presentation slides.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge emerald">Backend / DB</span>
+            <h3 class="card-title">Supabase</h3>
+            <p class="card-text">Open-source backend platform explored for Postgres databases, authentication, and app storage.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">Study &amp; Synthesis</span>
+            <h3 class="card-title">NotebookLM</h3>
+            <p class="card-text">Organizing lecture notes and source documents into clear summaries for exam and sprint prep.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge neutral">Hosting</span>
+            <h3 class="card-title">GitHub Pages</h3>
+            <p class="card-text">Free static site hosting connected directly to my GitHub repositories for live portfolio deployment.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge emerald">Practice</span>
+            <h3 class="card-title">HackerRank</h3>
+            <p class="card-text">Coding platform used for consistent Python logic, data types, loops, and functions practice.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">Learning</span>
+            <h3 class="card-title">Microsoft Learn</h3>
+            <p class="card-text">Interactive learning modules completed as part of the MLSA Contributor community pathway.</p>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <span class="card-badge blue">Community</span>
+            <h3 class="card-title">Discord</h3>
+            <p class="card-text">Primary platform for hackathon team coordination, open-source servers, and developer discussions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CREDENTIALS & EVENTS (CERTIFICATES) -->
+    <section id="page-credentials" class="page" role="tabpanel">
+      <div class="page-stack" style="gap: 28px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-eyebrow">Verified Learning</span>
+          <h2 class="section-title">Credentials &amp; Events</h2>
+          <p class="section-sub">10 verified certificates &amp; offer letter, plus 2 hackathon events. Replace the <code>placehold.co</code> URLs with your real scans in an <code>images/</code> folder anytime.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge emerald">Certificate 01</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">CampusCrew</span>
+            </div>
+            <h3 class="card-title">CampusCrew Certificate</h3>
+            <p class="card-text">Recognized for campus outreach, community building, and student event engagement.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="CampusCrew Certificate" data-gallery-caption="Drop your real scan at images/cert-campuscrew.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=CampusCrew+Certificate">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge">Certificate 02</span>
+              <span style="font-size:0.74rem; color:#fdba74;">Hacktoberfest</span>
+            </div>
+            <h3 class="card-title">Hacktoberfest Certificate</h3>
+            <p class="card-text">Verified participation certificate from NIAT &times; MLH Hacktoberfest Hack Day Noida.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Hacktoberfest Certificate" data-gallery-caption="Drop your real scan at images/cert-hacktoberfest.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Hacktoberfest+Certificate">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge emerald">Certificate 03</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">NxtWave</span>
+            </div>
+            <h3 class="card-title">Gesture Tech Workshop (NxtWave)</h3>
+            <p class="card-text">Completed hands-on Gesture Tech workshop hosted by NxtWave / NIAT.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Gesture Tech Workshop (NxtWave)" data-gallery-caption="Drop your real scan at images/cert-gesture-tech.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Gesture+Tech+Workshop+NxtWave">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge">Certificate 04</span>
+              <span style="font-size:0.74rem; color:#fdba74;">2026</span>
+            </div>
+            <h3 class="card-title">NASA Space Apps Hackathon</h3>
+            <p class="card-text">Verified participation certificate for building ASTRA-MED with Team THE_NOVA_KNIGHTS.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="NASA Space Apps Hackathon" data-gallery-caption="Drop your real scan at images/cert-nasa-space-apps.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+Hackathon">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge emerald">Certificate 05</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">NVIDIA</span>
+            </div>
+            <h3 class="card-title">NVIDIA AI for All: From Basics to GenAI Practice</h3>
+            <p class="card-text">Verified foundational AI and Generative AI practice credential from NVIDIA.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="NVIDIA AI for All: From Basics to GenAI Practice" data-gallery-caption="Drop your real scan at images/cert-nvidia-genai.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NVIDIA+AI+for+All+GenAI">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge blue">Certificate 06</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">FutureSkills Prime</span>
+            </div>
+            <h3 class="card-title">Gen AI Certificate Program (FSB)</h3>
+            <p class="card-text">Completed Generative AI Certificate Program via FutureSkills Prime (FSB).</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Gen AI Certificate Program (FSB)" data-gallery-caption="Drop your real scan at images/cert-fsb-genai.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Gen+AI+Certificate+FSB">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge blue">Certificate 07</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">FutureSkills Prime</span>
+            </div>
+            <h3 class="card-title">Python Programming for Artificial Intelligence (FSB)</h3>
+            <p class="card-text">Verified coursework in Python programming tailored for AI workflows (FutureSkills Prime / FSB).</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Python Programming for Artificial Intelligence (FSB)" data-gallery-caption="Drop your real scan at images/cert-fsb-python-ai.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Python+for+AI+FSB">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge blue">Certificate 08</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">FutureSkills Prime</span>
+            </div>
+            <h3 class="card-title">Full Stack Web Development Hybrid Training (FSB)</h3>
+            <p class="card-text">Completed hybrid training in full stack web development via FutureSkills Prime (FSB).</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Full Stack Web Development Hybrid Training (FSB)" data-gallery-caption="Drop your real scan at images/cert-fsb-fullstack.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Full+Stack+Hybrid+Training+FSB">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge blue">Certificate 09</span>
+              <span style="font-size:0.74rem; color:#a1a1aa;">FutureSkills Prime</span>
+            </div>
+            <h3 class="card-title">Course on Python (FSB)</h3>
+            <p class="card-text">Verified foundational Python programming course via FutureSkills Prime (FSB).</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="Course on Python (FSB)" data-gallery-caption="Drop your real scan at images/cert-fsb-python.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Course+on+Python+FSB">Preview &nearr;</button>
+          </article>
+
+          <article class="glass-card tilt-card">
+            <div class="flex-between">
+              <span class="card-badge">Certificate 10</span>
+              <span style="font-size:0.74rem; color:#fdba74;">Offer Letter</span>
+            </div>
+            <h3 class="card-title">IIT Delhi TRYST '27 Offer Letter</h3>
+            <p class="card-text">Official Campus Ambassador offer letter for IIT Delhi's annual tech festival, TRYST '27.</p>
+            <button type="button" class="cert-preview-btn" data-gallery-open data-gallery-title="IIT Delhi TRYST '27 Offer Letter" data-gallery-caption="Drop your real scan at images/cert-tryst27-offer.jpg" data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=IIT+Delhi+TRYST+27+Offer+Letter">Preview &nearr;</button>
+          </article>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <span class="section-eyebrow">Hackathons</span>
+            <h3 class="section-title" style="font-size: clamp(1.35rem, 2.5vw, 1.85rem);">Events (2)</h3>
+            <p class="section-sub">In-person and global hackathon events participated in during 2026.</p>
           </div>
 
           <div class="grid-2">
             <article class="glass-card tilt-card">
               <div class="flex-between">
-                <span class="card-badge">Global Hackathon</span>
+                <span class="card-badge">Event 01</span>
                 <span style="font-size:0.74rem; color:#fdba74;">2026</span>
               </div>
               <h3 class="card-title">NASA Space Apps Challenge 2026</h3>
-              <p class="card-org">Hackathon Participant &bull; Team: THE_NOVA_KNIGHTS</p>
-              <p class="card-text">
-                Collaborated with team THE_NOVA_KNIGHTS to brainstorm and prototype space-focused solutions during the 2026 hackathon.
-              </p>
+              <p class="card-org">Team: THE_NOVA_KNIGHTS</p>
+              <p class="card-text">Global hackathon sprint building <strong>ASTRA-MED</strong>, a 3D interactive astronaut health-monitoring and EVA suit telemetry prototype.</p>
             </article>
 
             <article class="glass-card tilt-card">
               <div class="flex-between">
-                <span class="card-badge">Hack Day</span>
+                <span class="card-badge">Event 02</span>
                 <span style="font-size:0.74rem; color:#fdba74;">Oct 31, 2026</span>
               </div>
               <h3 class="card-title">NIAT &times; MLH Hacktoberfest Hack Day Noida</h3>
-              <p class="card-org">Team Contributor (Non-Leader Role)</p>
-              <p class="card-text">
-                Worked alongside teammates as a contributor to build an AI secret-word guessing game during the Hacktoberfest Hack Day.
-              </p>
+              <p class="card-org">Major League Hacking &bull; Greater Noida</p>
+              <p class="card-text">Collaborative student hackathon event where our team built an interactive AI Secret-Word Guessing Game.</p>
             </article>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- PAGE 5: LIVE EVENT PHOTO GALLERY -->
+    <!-- PAGE 6: GALLERY -->
     <section id="page-gallery" class="page" role="tabpanel">
-      <div class="page-stack" style="gap: 32px;">
-        <div id="live-event-gallery">
-          <div class="section-header">
-            <span class="section-eyebrow">On-Ground Moments &amp; Showcase</span>
-            <h2 class="section-title">Photo Gallery</h2>
-            <p class="section-sub">Filter snapshots by Events, Projects, or Certificates &amp; Else. Click any frame to inspect full size.</p>
-          </div>
+      <div class="page-stack" style="gap: 28px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-eyebrow">Snapshots &amp; Highlights</span>
+          <h2 class="section-title">Gallery</h2>
+          <p class="section-sub">Event moments, hackathon builds, and campus ambassador highlights. Click any card to view a larger preview.</p>
+        </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter gallery by category" style="margin-bottom: 22px;">
-            <button type="button" class="filter-pill gallery-filter-pill active" data-gallery-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="events" aria-pressed="false">Events</button>
-            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="projects" aria-pressed="false">Projects</button>
-            <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="else" aria-pressed="false">Certificates &amp; Else</button>
-          </div>
+        <div class="filter-bar" role="group" aria-label="Filter gallery by category">
+          <button type="button" class="filter-pill gallery-filter-pill active" data-gallery-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="hackathons" aria-pressed="false">Hackathons</button>
+          <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="campus" aria-pressed="false">Campus &amp; Roles</button>
+          <button type="button" class="filter-pill gallery-filter-pill" data-gallery-filter="workshops" aria-pressed="false">Workshops</button>
+        </div>
 
-          <div class="gallery-grid" id="gallery-grid">
-            <figure class="gallery-card" data-gallery-category="events">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NIAT+x+MLH+Hacktoberfest+Hack+Day" data-gallery-title="NIAT × MLH Hacktoberfest Hack Day Noida" data-gallery-caption="Oct 31, 2026 • Collaborating on the AI Secret-Word Guessing Game build in Noida." aria-label="View full photo: NIAT × MLH Hacktoberfest Hack Day Noida">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NIAT+x+MLH+Hacktoberfest+Hack+Day" alt="NIAT and MLH Hacktoberfest Hack Day Noida team session" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge">Events</span>
-                  <span style="font-size:0.74rem; color:#fdba74;">Oct 31, 2026</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">NIAT &times; MLH Hacktoberfest</h3>
-                <p class="card-text" style="font-size:0.84rem;">Live sprint session building our team's AI secret-word guessing prototype.</p>
-              </figcaption>
-            </figure>
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="gallery-card" data-gallery-category="hackathons">
+            <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-title="NASA Space Apps Challenge 2026" data-gallery-caption="Team THE_NOVA_KNIGHTS building ASTRA-MED — 3D astronaut health &amp; EVA telemetry prototype." data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+2026">
+              <img src="https://placehold.co/640x400/140a07/ff6b35?text=NASA+Space+Apps+2026" alt="NASA Space Apps Challenge 2026" loading="lazy" />
+              <span class="gallery-zoom-tag">Preview &nearr;</span>
+            </button>
+            <div class="gallery-body">
+              <span class="card-badge">Hackathons</span>
+              <h3 class="card-title" style="margin-top:10px;">NASA Space Apps Challenge 2026</h3>
+              <p class="card-text" style="font-size:0.84rem;">Global hackathon build with Team THE_NOVA_KNIGHTS on ASTRA-MED.</p>
+            </div>
+          </article>
 
-            <figure class="gallery-card" data-gallery-category="events">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NASA+Space+Apps+2026+%E2%80%A2+THE_NOVA_KNIGHTS" data-gallery-title="NASA Space Apps Challenge 2026" data-gallery-caption="2026 • Team THE_NOVA_KNIGHTS prototyping ASTRA-MED astronaut telemetry." aria-label="View full photo: NASA Space Apps Challenge 2026">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NASA+Space+Apps+2026+%E2%80%A2+THE_NOVA_KNIGHTS" alt="NASA Space Apps Challenge 2026 team THE_NOVA_KNIGHTS" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge">Events</span>
-                  <span style="font-size:0.74rem; color:#fdba74;">2026</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">NASA Space Apps Challenge</h3>
-                <p class="card-text" style="font-size:0.84rem;">Team THE_NOVA_KNIGHTS collaborating on space-tech problem statements.</p>
-              </figcaption>
-            </figure>
+          <article class="gallery-card" data-gallery-category="hackathons">
+            <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-title="NIAT &times; MLH Hacktoberfest Hack Day" data-gallery-caption="Building the AI Secret-Word Guessing Game at Greater Noida (Oct 31, 2026)." data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=MLH+Hack+Day+Noida">
+              <img src="https://placehold.co/640x400/140a07/ff6b35?text=MLH+Hack+Day+Noida" alt="NIAT x MLH Hacktoberfest Hack Day Noida" loading="lazy" />
+              <span class="gallery-zoom-tag">Preview &nearr;</span>
+            </button>
+            <div class="gallery-body">
+              <span class="card-badge">Hackathons</span>
+              <h3 class="card-title" style="margin-top:10px;">NIAT &times; MLH Hack Day Noida</h3>
+              <p class="card-text" style="font-size:0.84rem;">Collaborative sprint creating an interactive word-guessing game prototype.</p>
+            </div>
+          </article>
 
-            <figure class="gallery-card" data-gallery-category="projects">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=ASTRA-MED+%E2%80%A2+3D+Telemetry+Preview" data-gallery-title="ASTRA-MED Project Preview" data-gallery-caption="AI-Assisted 3D interactive astronaut health-monitoring & EVA suit telemetry web app." aria-label="View full photo: ASTRA-MED Project Preview">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=ASTRA-MED+%E2%80%A2+3D+Telemetry+Preview" alt="ASTRA-MED 3D telemetry web app preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge blue">Projects</span>
-                  <span style="font-size:0.74rem; color:#bfdbfe;">Web App</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">ASTRA-MED Prototype</h3>
-                <p class="card-text" style="font-size:0.84rem;">Screenshot placeholder for your live 3D astronaut telemetry project.</p>
-              </figcaption>
-            </figure>
+          <article class="gallery-card" data-gallery-category="campus">
+            <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-title="TRYST '27, IIT Delhi — Campus Ambassador" data-gallery-caption="Representing IIT Delhi's annual tech festival through campus outreach." data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=TRYST+27+IIT+Delhi">
+              <img src="https://placehold.co/640x400/140a07/ff6b35?text=TRYST+27+IIT+Delhi" alt="TRYST 27 IIT Delhi Campus Ambassador" loading="lazy" />
+              <span class="gallery-zoom-tag">Preview &nearr;</span>
+            </button>
+            <div class="gallery-body">
+              <span class="card-badge emerald">Campus &amp; Roles</span>
+              <h3 class="card-title" style="margin-top:10px;">TRYST '27, IIT Delhi</h3>
+              <p class="card-text" style="font-size:0.84rem;">Campus Ambassador outreach and student engagement highlights.</p>
+            </div>
+          </article>
 
-            <figure class="gallery-card" data-gallery-category="projects">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=n8n+Daily+Tech+%26+Space+News+Workflow" data-gallery-title="n8n Daily Tech & Space News Automation" data-gallery-caption="Automated n8n workflow delivering daily curated space and technology summaries." aria-label="View full photo: n8n Automation Workflow">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=n8n+Daily+Tech+%26+Space+News+Workflow" alt="n8n daily tech and space news workflow screenshot" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge blue">Projects</span>
-                  <span style="font-size:0.74rem; color:#bfdbfe;">n8n</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">n8n News Automation</h3>
-                <p class="card-text" style="font-size:0.84rem;">Upload a screenshot of your n8n node workflow diagram here.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="gallery-card" data-gallery-category="else">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" data-gallery-title="NVIDIA — AI for All Certificate" data-gallery-caption="Verified certificate snapshot (replace src with images/nvidia-ai.jpg)." aria-label="View full photo: NVIDIA AI for All Certificate">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=NVIDIA+AI+for+All+Certificate" alt="NVIDIA AI for All certificate" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge emerald">Certificates &amp; Else</span>
-                  <span style="font-size:0.74rem; color:#a7f3d0;">Nov 2026</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">Verified Certificates</h3>
-                <p class="card-text" style="font-size:0.84rem;">Showcase your NVIDIA, FSB, NxtWave &amp; CampusCrew badges and certificates.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="gallery-card" data-gallery-category="else">
-              <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Campus+Outreach+%26+Workshops" data-gallery-title="Gesture Tech Workshop & Campus Outreach" data-gallery-caption="Hands-on human-computer interaction workshop and student ambassador outreach." aria-label="View full photo: Campus Outreach and Workshops">
-                <img src="https://placehold.co/640x400/140a07/ff6b35?text=Campus+Outreach+%26+Workshops" alt="NxtWave Gesture Tech Workshop and campus outreach" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                <span class="gallery-zoom-tag">Expand &nearr;</span>
-              </button>
-              <figcaption class="gallery-body">
-                <div class="flex-between">
-                  <span class="card-badge emerald">Certificates &amp; Else</span>
-                  <span style="font-size:0.74rem; color:#a7f3d0;">Greater Noida</span>
-                </div>
-                <h3 class="card-title" style="font-size:1.02rem;">Campus &amp; Community</h3>
-                <p class="card-text" style="font-size:0.84rem;">TRYST '27 IIT Delhi, CampusCrew outreach &amp; workshop highlights.</p>
-              </figcaption>
-            </figure>
-          </div>
+          <article class="gallery-card" data-gallery-category="workshops">
+            <button type="button" class="gallery-thumb-btn" data-gallery-open data-gallery-title="Gesture Tech Workshop (NxtWave)" data-gallery-caption="Hands-on interactive Gesture Tech workshop hosted by NxtWave / NIAT." data-gallery-src="https://placehold.co/960x600/140a07/ff6b35?text=Gesture+Tech+Workshop">
+              <img src="https://placehold.co/640x400/140a07/ff6b35?text=Gesture+Tech+Workshop" alt="Gesture Tech Workshop NxtWave" loading="lazy" />
+              <span class="gallery-zoom-tag">Preview &nearr;</span>
+            </button>
+            <div class="gallery-body">
+              <span class="card-badge blue">Workshops</span>
+              <h3 class="card-title" style="margin-top:10px;">Gesture Tech Workshop</h3>
+              <p class="card-text" style="font-size:0.84rem;">Interactive NxtWave workshop exploring gesture-based interfaces.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 6: RESEARCH PAPERS & ATS RESUME -->
+    <!-- PAGE 7: RESEARCH & RESUME -->
     <section id="page-research" class="page" role="tabpanel">
-      <div class="page-stack" style="gap: 44px;">
-
-        <div id="research-vault">
-          <div class="section-header" style="margin-bottom:20px;">
-            <span class="section-eyebrow">Future Publications</span>
-            <h2 class="section-title">Research Papers Vault</h2>
-            <p class="section-sub">Status: First-Year Undergraduate &bull; 0 published papers yet. Reserved for upcoming undergraduate research.</p>
+      <div class="page-stack" style="gap: 28px;">
+        <div class="flex-between no-print">
+          <div class="section-header" style="margin-bottom:0;">
+            <span class="section-eyebrow">ATS-Ready Resume</span>
+            <h2 class="section-title">Resume</h2>
+            <p class="section-sub">Clean black-and-white ATS-friendly resume ready to print or save as PDF directly from your browser.</p>
           </div>
-
-          <div class="grid-3">
-            <div class="glass-card dashed">
-              <span class="card-badge neutral">Upcoming Area</span>
-              <h3 class="card-title">AI &amp; Data Science</h3>
-              <p class="card-text">Future explorations in applied machine learning, data pipelines, and accessible AI systems.</p>
-            </div>
-            <div class="glass-card dashed">
-              <span class="card-badge neutral">Upcoming Area</span>
-              <h3 class="card-title">Automation</h3>
-              <p class="card-text">Structured experiments around reliable n8n workflow orchestration and student productivity automation.</p>
-            </div>
-            <div class="glass-card dashed">
-              <span class="card-badge neutral">Upcoming Area</span>
-              <h3 class="card-title">Security</h3>
-              <p class="card-text">Security-first setups, credential hygiene, and privacy-preserving offline-first tools.</p>
-            </div>
-          </div>
+          <button type="button" class="pill-cta" id="print-resume-btn">Print / Save as PDF</button>
         </div>
 
-        <div>
-          <div class="flex-between no-print" style="margin-bottom: 16px;">
+        <article class="resume-card" aria-label="ATS Resume">
+          <div class="resume-header">
             <div>
-              <h2 class="section-title" style="font-size: 1.8rem;">ATS-Friendly Resume Summary</h2>
-              <p class="section-sub" style="margin-top:4px;">Clean black-and-white print layout optimized for PDF export.</p>
+              <h3>Shaik Alinishar</h3>
+              <p style="font-size:0.88rem; color:#3f3f46; font-weight:600;">B.Tech CSE (AI &amp; Data Science) &bull; NIAT &times; Noida International University</p>
             </div>
-            <button type="button" id="print-resume-btn" class="pill-cta">Print / Save as PDF</button>
-          </div>
-
-          <div class="resume-card">
-            <div class="resume-header">
-              <div>
-                <h3>Shaik Alinishar</h3>
-                <p style="font-size:0.86rem; color:#3f3f46; font-weight:600;">B.Tech CSE (AI &amp; Data Science) &bull; First Year (Class of 2030)</p>
-              </div>
-              <div style="font-size:0.78rem; color:#3f3f46; text-align:right;">
-                <p>Greater Noida, Uttar Pradesh, India (Home: Pulivendula, AP)</p>
-                <p><a href="mailto:Portfolio.shaikalinishar.enquirer948@aleeas.com" style="color:#18181b; text-decoration:underline;">Portfolio.shaikalinishar.enquirer948@aleeas.com</a></p>
-                <p>GitHub: @mr-Ali4 &bull; MLSA: shaikalinishar</p>
-              </div>
-            </div>
-
-            <div class="resume-section">
-              <h4>Education</h4>
-              <p><strong>NxtWave Institute of Advanced Technologies (NIAT) &times; Noida International University (NIU)</strong> — 2026–2030</p>
-              <p>B.Tech in Computer Science &amp; Engineering (AI &amp; Data Science) &bull; Semester 1 completed (Dec 2026)</p>
-            </div>
-
-            <div class="resume-section">
-              <h4>Experience &amp; Community</h4>
-              <ul>
-                <li><strong>Campus Ambassador — TRYST '27, IIT Delhi</strong> (Dec 2026 – Present): Outreach and campus representation.</li>
-                <li><strong>Student Ambassador — CampusCrew</strong>: Campus community building and student outreach.</li>
-                <li><strong>Contributor — Microsoft Learn Student Ambassadors (MLSA)</strong> (Nov 2026 – Present): Username: shaikalinishar.</li>
-              </ul>
-            </div>
-
-            <div class="resume-section">
-              <h4>Skills</h4>
-              <p>
-                <strong>Programming:</strong> Python (CLI apps, HackerRank), C++ (Currently Learning) &bull;
-                <strong>Web:</strong> HTML5, CSS3 (multi-page layouts) &bull;
-                <strong>Tools:</strong> n8n Workflows, Git &amp; GitHub, Google Workspace, Canva &bull;
-                <strong>Focus:</strong> Data Structures &amp; Algorithms, AI &amp; Data Science, Open Source
-              </p>
-            </div>
-
-            <div class="resume-section">
-              <h4>Projects</h4>
-              <ul>
-                <li><strong>Multi-Page Tourism Website</strong> (HTML5, CSS3) — Semantic multi-page site built during Semester 1.</li>
-                <li><strong>n8n Daily Tech &amp; Space News Automation</strong> — Automated workflow for daily curated news summaries.</li>
-                <li><strong>Salary Saver CLI &amp; GPA Guard CLI</strong> (Python) — Terminal-based utilities built prior to Semester 1.</li>
-                <li><strong>Bookmark Manager</strong> (Web) — Introductory web-based bookmark manager built prior to Semester 1.</li>
-              </ul>
-            </div>
-
-            <div class="resume-section" style="margin-bottom:0;">
-              <h4>Certificates &amp; Events</h4>
-              <ul>
-                <li>NVIDIA: AI for All – From Basic to GenAI Practice (Nov 2026).</li>
-                <li>NxtWave: Gesture Tech Workshop Certificate.</li>
-                <li>FutureSkills Prime (FSB): Course on Python; Full Stack Web Development Hybrid Training Program; Python Programming with Artificial Intelligence; Gen AI Certification Program.</li>
-                <li>CampusCrew: Student Ambassador Certificate.</li>
-                <li>NASA Space Apps Challenge 2026 — Participation Certificate (Team: THE_NOVA_KNIGHTS).</li>
-                <li>NIAT &times; MLH Hacktoberfest Hack Day Noida (Oct 31, 2026) — Participation Certificate.</li>
-              </ul>
+            <div style="font-size:0.8rem; color:#3f3f46; text-align:right;">
+              <div>Greater Noida, UP &bull; Pulivendula, AP</div>
+              <div>Portfolio.shaikalinishar.enquirer948@aleeas.com</div>
+              <div>github.com/shaikalinishar &bull; linkedin.com/in/shaikalinishar</div>
             </div>
           </div>
+
+          <div class="resume-section">
+            <h4>Education</h4>
+            <p><strong>B.Tech in Computer Science &amp; Engineering (AI &amp; Data Science)</strong> — First Year (2026–2030)<br />
+            NxtWave Institute of Advanced Technologies (NIAT) &times; Noida International University, Greater Noida</p>
+          </div>
+
+          <div class="resume-section">
+            <h4>Technical Skills</h4>
+            <p><strong>Languages:</strong> Python, C++ (Learning) &bull; <strong>Web:</strong> HTML5, CSS3 &bull; <strong>Automation:</strong> n8n, Activepieces &bull; <strong>Tools:</strong> Git, GitHub, VS Code, Supabase, Canva, Google Workspace</p>
+          </div>
+
+          <div class="resume-section">
+            <h4>Selected Projects</h4>
+            <ul>
+              <li><strong>Multi-Page Tourism Website</strong> — Semantic HTML5 &amp; CSS3 multi-page layout built during Semester 1.</li>
+              <li><strong>n8n Daily Tech &amp; Space News Automation</strong> — Automated workflow sending curated daily digests to email.</li>
+              <li><strong>Salary Saver CLI &amp; GPA Guard CLI</strong> — Terminal-based Python utilities for savings tracking and GPA calculation.</li>
+              <li><strong>ASTRA-MED (AI-Assisted, NASA Space Apps 2026)</strong> — 3D astronaut health &amp; telemetry prototype with Team THE_NOVA_KNIGHTS.</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h4>Experience &amp; Leadership</h4>
+            <ul>
+              <li><strong>Campus Ambassador — TRYST '27, IIT Delhi</strong> (Dec 2026 – Present): Campus outreach and event promotion.</li>
+              <li><strong>Student Ambassador — CampusCrew</strong>: Community building and student engagement initiatives.</li>
+              <li><strong>MLSA Contributor</strong> (Nov 2026 – Present): Completing Microsoft Learn modules and community contributions.</li>
+            </ul>
+          </div>
+
+          <div class="resume-section" style="margin-bottom:0;">
+            <h4>Certifications (10 Verified)</h4>
+            <p>CampusCrew Certificate &bull; Hacktoberfest Certificate &bull; Gesture Tech Workshop (NxtWave) &bull; NASA Space Apps Hackathon &bull; NVIDIA AI for All: From Basics to GenAI Practice &bull; Gen AI Certificate Program (FSB) &bull; Python Programming for AI (FSB) &bull; Full Stack Web Development Hybrid Training (FSB) &bull; Course on Python (FSB) &bull; IIT Delhi TRYST '27 Offer Letter</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 8: SOCIAL MEDIA -->
+    <section id="page-social" class="page" role="tabpanel">
+      <div class="page-stack" style="gap: 28px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-eyebrow">Connect Online</span>
+          <h2 class="section-title">Social Media</h2>
+          <p class="section-sub">Verified profiles for open-source collaborations, hackathons, and student networking.</p>
         </div>
 
+        <div class="grid-3">
+          <article class="social-media-card tilt-card">
+            <div>
+              <span class="card-badge neutral">Code &amp; Repos</span>
+              <h3 class="card-title">GitHub</h3>
+              <p class="card-text">Python CLI utilities, HTML5/CSS3 sites, and upcoming C++/DSA repos.</p>
+            </div>
+            <div class="social-handle-box">
+              <span class="social-handle-text">@shaikalinishar</span>
+              <div class="social-actions">
+                <button type="button" class="copy-btn" data-copy-value="https://github.com/shaikalinishar">Copy</button>
+                <a href="https://github.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="open-btn">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="social-media-card tilt-card">
+            <div>
+              <span class="card-badge blue">Professional</span>
+              <h3 class="card-title">LinkedIn</h3>
+              <p class="card-text">Academic updates, certificates, campus ambassador roles, and projects.</p>
+            </div>
+            <div class="social-handle-box">
+              <span class="social-handle-text">/in/shaikalinishar</span>
+              <div class="social-actions">
+                <button type="button" class="copy-btn" data-copy-value="https://www.linkedin.com/in/shaikalinishar">Copy</button>
+                <a href="https://www.linkedin.com/in/shaikalinishar" target="_blank" rel="noopener noreferrer" class="open-btn">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="social-media-card tilt-card">
+            <div>
+              <span class="card-badge emerald">Community</span>
+              <h3 class="card-title">Discord</h3>
+              <p class="card-text">Hackathon team coordination, open-source servers, and dev chats.</p>
+            </div>
+            <div class="social-handle-box">
+              <span class="social-handle-text">@shaikalinishar</span>
+              <div class="social-actions">
+                <button type="button" class="copy-btn" data-copy-value="@shaikalinishar">Copy</button>
+                <a href="https://discord.com/users/shaikalinishar" target="_blank" rel="noopener noreferrer" class="open-btn">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="social-media-card tilt-card">
+            <div>
+              <span class="card-badge neutral">Updates</span>
+              <h3 class="card-title">X (Twitter)</h3>
+              <p class="card-text">Short updates on learning sprints, AI tools, and hackathon builds.</p>
+            </div>
+            <div class="social-handle-box">
+              <span class="social-handle-text">@shaikalinishar</span>
+              <div class="social-actions">
+                <button type="button" class="copy-btn" data-copy-value="https://x.com/shaikalinishar">Copy</button>
+                <a href="https://x.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="open-btn">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="social-media-card tilt-card">
+            <div>
+              <span class="card-badge">Campus &amp; Events</span>
+              <h3 class="card-title">Instagram</h3>
+              <p class="card-text">Snapshots from campus life, student workshops, and tech festivals.</p>
+            </div>
+            <div class="social-handle-box">
+              <span class="social-handle-text">@shaik_ali827</span>
+              <div class="social-actions">
+                <button type="button" class="copy-btn" data-copy-value="https://www.instagram.com/shaik_ali827/">Copy</button>
+                <a href="https://www.instagram.com/shaik_ali827/" target="_blank" rel="noopener noreferrer" class="open-btn">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: FAQ (AT THE BOTTOM, RIGHT ABOVE FOOTER) -->
+    <section id="page-faq" class="page" role="tabpanel">
+      <div class="page-stack" style="gap: 24px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-eyebrow">Quick Answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-sub">Common questions regarding collaborations, hackathons, roles, and contacting me.</p>
+        </div>
+
+        <div class="faq-stack">
+          <details class="faq-item">
+            <summary>Are you open to hackathon teams?</summary>
+            <div class="faq-answer">
+              Yes! I actively participate in hackathons (including NASA Space Apps Challenge 2026 and NIAT &times; MLH Hacktoberfest Hack Day) and welcome collaborative student builds in Python, HTML5/CSS3, and n8n workflow automation.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What roles or opportunities are you looking for?</summary>
+            <div class="faq-answer">
+              As a First-Year B.Tech CSE (AI &amp; Data Science) student (Class of 2030), I am focused on open-source contributions, beginner-friendly developer internships, campus ambassador initiatives, and technical community projects.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can someone reach you?</summary>
+            <div class="faq-answer">
+              Click the <strong>"Let's Talk"</strong> button in the top navigation bar or open <strong>Contact Details</strong> in the footer to email me directly at <code>Portfolio.shaikalinishar.enquirer948@aleeas.com</code>, or connect on GitHub (<code>@shaikalinishar</code>), LinkedIn (<code>/in/shaikalinishar</code>), and Discord (<code>@shaikalinishar</code>).
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -2438,9 +2756,12 @@
             <li><button type="button" class="footer-link" data-page="page-home">Home</button></li>
             <li><button type="button" class="footer-link" data-page="page-experience">Experience &amp; Volunteer</button></li>
             <li><button type="button" class="footer-link" data-page="page-projects">Projects</button></li>
+            <li><button type="button" class="footer-link" data-page="page-tools">Tools</button></li>
             <li><button type="button" class="footer-link" data-page="page-credentials">Credentials &amp; Events</button></li>
             <li><button type="button" class="footer-link" data-page="page-gallery">Gallery</button></li>
             <li><button type="button" class="footer-link" data-page="page-research">Research &amp; Resume</button></li>
+            <li><button type="button" class="footer-link" data-page="page-social">Social Media</button></li>
+            <li><button type="button" class="footer-link" data-page="page-faq">FAQ</button></li>
           </ul>
         </div>
 
@@ -2456,7 +2777,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Shaik Alinishar. All rights reserved. &bull; Last updated: Dec 27, 2026</span>
+        <span>&copy; 2026 Shaik Alinishar. All rights reserved. &bull; Last updated: Dec 29, 2026</span>
 
         <div class="footer-bottom-right">
           <div class="footer-bottom-links">
@@ -2470,14 +2791,24 @@
           </div>
 
           <div class="social-icons-row" aria-label="Social Media Links">
-            <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub (@mr-Ali4)" title="GitHub (@mr-Ali4)">
+            <a href="https://github.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub (@shaikalinishar)" title="GitHub (@shaikalinishar)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
               </svg>
             </a>
-            <a href="https://www.linkedin.com/in/shaik-alinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/shaikalinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <a href="https://discord.com/users/shaikalinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Discord (@shaikalinishar)" title="Discord (@shaikalinishar)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+              </svg>
+            </a>
+            <a href="https://x.com/shaikalinishar" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X (@shaikalinishar)" title="X (@shaikalinishar)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
             <a href="https://www.instagram.com/shaik_ali827/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
@@ -2492,10 +2823,8 @@
   </footer>
 
   <!-- =========================================================
-       MODALS (Contact, Privacy, Terms, Cookies, 3-Step Tour)
+       MODALS
        ========================================================= -->
-
-  <!-- Contact Modal with Direct-Email Card (No Static Form Inputs) -->
   <div id="modal-contact" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-contact">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
@@ -2507,7 +2836,9 @@
         <li><strong style="color:#ffffff;">Campus:</strong> Greater Noida, Uttar Pradesh, India</li>
         <li><strong style="color:#ffffff;">Hometown:</strong> Pulivendula, Kadapa, Andhra Pradesh</li>
         <li><strong style="color:#ffffff;">Email:</strong> <a href="mailto:Portfolio.shaikalinishar.enquirer948@aleeas.com" style="color:#fdba74; text-decoration:underline;">Portfolio.shaikalinishar.enquirer948@aleeas.com</a></li>
-        <li><strong style="color:#ffffff;">GitHub:</strong> <a href="https://github.com/mr-Ali4" target="_blank" rel="noopener noreferrer" style="color:#fdba74; text-decoration:underline;">@mr-Ali4</a></li>
+        <li><strong style="color:#ffffff;">GitHub:</strong> <a href="https://github.com/shaikalinishar" target="_blank" rel="noopener noreferrer" style="color:#fdba74; text-decoration:underline;">@shaikalinishar</a></li>
+        <li><strong style="color:#ffffff;">LinkedIn:</strong> <a href="https://www.linkedin.com/in/shaikalinishar" target="_blank" rel="noopener noreferrer" style="color:#fdba74; text-decoration:underline;">/in/shaikalinishar</a></li>
+        <li><strong style="color:#ffffff;">Discord:</strong> @shaikalinishar</li>
         <li><strong style="color:#ffffff;">Microsoft Learn:</strong> shaikalinishar</li>
       </ul>
 
@@ -2521,27 +2852,25 @@
     </div>
   </div>
 
-  <!-- Live Event Photo Lightbox Modal -->
   <div id="modal-gallery" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-gallery">
     <div class="modal-box" style="max-width: 720px;">
       <button type="button" class="modal-close" data-close-modal aria-label="Close photo preview">&times;</button>
       <span class="section-eyebrow">Event Snapshot</span>
       <h3 id="title-gallery">Event Photo</h3>
-      <img id="lightbox-image" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <img id="lightbox-image" class="lightbox-img" alt="" referrerpolicy="no-referrer" />
       <p id="lightbox-caption" style="margin-bottom: 14px;"></p>
       <button type="button" class="pill-cta" data-close-modal>Close Preview</button>
     </div>
   </div>
 
-  <!-- Guided Tour Modal -->
   <div id="modal-tour" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-tour">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Close guided tour">&times;</button>
       <span class="section-eyebrow">Quick Walkthrough</span>
       <h3 id="title-tour">Portfolio Guided Tour</h3>
       <div class="tour-step-panel active" data-tour-step="0">
-        <strong>1. Navigate via Tabs</strong>
-        <p style="margin-bottom:0;">Switch cleanly between Home, Experience, Projects, Credentials, Gallery, and Research &amp; Resume without page reloads.</p>
+        <strong>1. Navigate Smoothly</strong>
+        <p style="margin-bottom:0;">Use the top navigation bar to smoothly jump to Home, Experience, Projects, Credentials, Gallery, Resume, Social, and FAQ.</p>
       </div>
       <div class="tour-step-panel" data-tour-step="1">
         <strong>2. Filter Projects &amp; Gallery</strong>
@@ -2549,7 +2878,7 @@
       </div>
       <div class="tour-step-panel" data-tour-step="2">
         <strong>3. Preview Certificates &amp; Resume</strong>
-        <p style="margin-bottom:0;">Click any certificate button for a full-size safe lightbox preview, or print a clean B&amp;W ATS resume from the Research tab.</p>
+        <p style="margin-bottom:0;">Click any certificate button for a full-size safe lightbox preview, or print/download your clean B&amp;W ATS resume from the Research tab.</p>
       </div>
       <div class="flex-between" style="margin-top: 12px;">
         <div class="tour-dots" aria-hidden="true">
@@ -2565,7 +2894,6 @@
     </div>
   </div>
 
-  <!-- Privacy Policy Modal -->
   <div id="modal-privacy" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-privacy">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Close privacy policy">&times;</button>
@@ -2576,7 +2904,6 @@
     </div>
   </div>
 
-  <!-- Terms & Conditions Modal -->
   <div id="modal-terms" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-terms">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Close terms and conditions">&times;</button>
@@ -2586,7 +2913,6 @@
     </div>
   </div>
 
-  <!-- Cookie Policy Modal -->
   <div id="modal-cookies" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-cookies">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Close cookie policy">&times;</button>
@@ -2603,37 +2929,47 @@
     (function () {
       'use strict';
 
-      /* 1. Multi-Page SPA Tab Switching */
+      /* 1. Single-Page Smooth Scroll Navigation & Active Highlight */
       var pageTriggers = document.querySelectorAll('[data-page]');
       var navTabs = document.querySelectorAll('.nav-tab[data-page]');
       var pageViews = document.querySelectorAll('.page');
 
-      function switchPage(targetId) {
-        var found = false;
-        pageViews.forEach(function (view) {
-          var isMatch = view.id === targetId;
-          view.classList.toggle('active', isMatch);
-          if (isMatch) found = true;
-        });
-        if (!found) return;
-
+      function setActiveTab(targetId) {
         navTabs.forEach(function (tab) {
           var active = tab.getAttribute('data-page') === targetId;
           tab.classList.toggle('active', active);
           tab.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+      }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      function scrollToSection(targetId) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        setActiveTab(targetId);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       pageTriggers.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var targetId = btn.getAttribute('data-page');
-          if (targetId) switchPage(targetId);
+          if (targetId) scrollToSection(targetId);
         });
       });
 
-      /* Keyboard Arrow Navigation for ARIA Tablist */
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveTab(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+        pageViews.forEach(function (view) {
+          observer.observe(view);
+        });
+      }
+
       navTabs.forEach(function (tab, index) {
         tab.addEventListener('keydown', function (e) {
           var nextIndex = null;
@@ -2646,7 +2982,7 @@
             e.preventDefault();
             navTabs[nextIndex].focus();
             var targetId = navTabs[nextIndex].getAttribute('data-page');
-            if (targetId) switchPage(targetId);
+            if (targetId) scrollToSection(targetId);
           }
         });
       });
@@ -2702,11 +3038,55 @@
             monitor.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
           }
         });
+
+        /* Expand 3D tilt across cards, gallery frames & FAQ items */
+        var tiltTargets = document.querySelectorAll('.tilt-card, .gallery-card, .faq-item');
+        tiltTargets.forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var rect = card.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = 'perspective(1000px) rotateX(' + (-y * 5.5).toFixed(2) + 'deg) rotateY(' + (x * 5.5).toFixed(2) + 'deg) translateY(-4px) scale(1.01)';
+          });
+          card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+          });
+        });
+
+        /* Scroll-triggered 3D Reveal Animations */
+        var revealTargets = document.querySelectorAll(
+          '.section-header, .glass-card, .stat-card, .sprint-card, .profile-card, .uses-card, .social-media-card, .gallery-card, .faq-item, .resume-card'
+        );
+
+        revealTargets.forEach(function (el, idx) {
+          el.classList.add('reveal-3d');
+          el.style.transitionDelay = ((idx % 4) * 55) + 'ms';
+        });
+
+        if ('IntersectionObserver' in window) {
+          var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+          revealTargets.forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
       }
 
-      /* 4. Bulletproof Modals (Open, Close, Backdrop, Escape, Focus Restore) */
+      /* 4. Bulletproof Modals */
       var activeModal = null;
       var lastFocusedElement = null;
+      var lightboxImg = document.getElementById('lightbox-image');
 
       function openModal(id) {
         var el = document.getElementById(id);
@@ -2814,8 +3194,7 @@
         });
       }
 
-      /* 7. Safe Lightbox Preview for Live Event Gallery (Strict URL Allowlist + textContent only) */
-      var lightboxImg = document.getElementById('lightbox-image');
+      /* 7. Safe Lightbox Preview for Gallery */
       var lightboxTitle = document.getElementById('title-gallery');
       var lightboxCaption = document.getElementById('lightbox-caption');
 
@@ -2848,7 +3227,7 @@
         });
       });
 
-      /* 8. Gallery Category Filter Pills (All / Events / Projects / Certificates & Else) */
+      /* 8. Gallery Category Filter Pills */
       var galleryFilterPills = document.querySelectorAll('.gallery-filter-pill[data-gallery-filter]');
       var galleryCards = document.querySelectorAll('#gallery-grid .gallery-card[data-gallery-category]');
 
@@ -2870,36 +3249,43 @@
         });
       });
 
-      /* 9. Safe One-Click Copy Email Button */
+      /* 9. Safe One-Click Copy Buttons (Email & Social Media) */
+      function copyText(text, btn, defaultLabel) {
+        if (!text) return;
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'Copied!';
+        } catch (err) {
+          btn.textContent = 'Select & Copy';
+        } finally {
+          document.body.removeChild(textarea);
+          setTimeout(function () {
+            btn.textContent = defaultLabel;
+          }, 2000);
+        }
+      }
+
       var copyEmailBtn = document.getElementById('copy-email-btn');
       var emailToCopy = document.getElementById('email-to-copy');
-
       if (copyEmailBtn && emailToCopy) {
         copyEmailBtn.addEventListener('click', function () {
-          var text = (emailToCopy.textContent || '').trim();
-          if (!text) return;
-
-          var textarea = document.createElement('textarea');
-          textarea.value = text;
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
-
-          try {
-            document.execCommand('copy');
-            copyEmailBtn.textContent = 'Copied!';
-          } catch (err) {
-            copyEmailBtn.textContent = 'Select & Copy';
-          } finally {
-            document.body.removeChild(textarea);
-            setTimeout(function () {
-              copyEmailBtn.textContent = 'Copy Email';
-            }, 2200);
-          }
+          copyText((emailToCopy.textContent || '').trim(), copyEmailBtn, 'Copy Email');
         });
       }
+
+      document.querySelectorAll('[data-copy-value]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyText(btn.getAttribute('data-copy-value') || '', btn, 'Copy');
+        });
+      });
     })();
   </script>
 </body>
