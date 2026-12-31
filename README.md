@@ -3,7 +3,7 @@ Shaik Alinishar — 3D Portfolio
 
 First-Year B.Tech CSE (AI & Data Science) student at NIAT × Noida International University, Greater Noida.
 
-Live Site: https://mr-Ali4.github.io/Shaik-Portfolio/
+Live Site: https://shaikalinishar.github.io/Shaik-Portfolio/
 
 Features
 
